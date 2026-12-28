@@ -89,5 +89,5 @@ export function compareSources(
   };
 }
 
-export { createDefaultSources, dockerComposeSource, dotenvSource, githubActionsSource, k8sManifestSource } from './sources/registry.js';
+export { createDefaultSources, dockerComposeSource, dotenvSource, githubActionsSource, k8sManifestSource, terraformTfvarsSource, terraformTfvarsJsonSource } from './sources/registry.js';
 export type { EnvSource, KeyFingerprint } from './sources/types.js';

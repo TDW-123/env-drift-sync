@@ -23,7 +23,17 @@ Measured on Node.js (`npm run bench`):
 ```bash
 npx env-drift-sync .env docker-compose.yml .github/workflows/ci.yml
 npx env-drift-sync .env deployment.yaml --json
+npx env-drift-sync .env terraform.tfvars --json
 ```
+
+Terraform variable files ending in `.tfvars` or `.tfvars.json` are recognized
+automatically. Native files support top-level literal strings, numbers,
+booleans, null, heredocs and balanced lists/maps. Nested map keys are not
+reported as environment variables. Collections are compared using their source
+spelling (JSON collections use compact JSON), not semantic HCL evaluation.
+This is a bounded extractor, not a complete HCL validator or interpreter.
+Unsupported top-level expressions and malformed input detected by the extractor
+fail with a generic message containing no values.
 
 ## Contributing
 
@@ -31,7 +41,7 @@ Add a new config source adapter in 2 minutes — see [CONTRIBUTING.md](CONTRIBUT
 
 ## 15 Good First Issues
 
-1. Add `terraform-tfvars` source adapter
+1. ~~Add `terraform-tfvars` source adapter~~
 2. Add `helm-values` source adapter
 3. Add `vercel-json` env source adapter
 4. Add `fly-toml` env source adapter
