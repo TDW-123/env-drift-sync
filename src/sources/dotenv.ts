@@ -3,7 +3,7 @@ import type { EnvSource } from './types.js';
 export const dotenvSource: EnvSource = {
   name: 'dotenv',
   description: 'Parses KEY=VALUE assignments from .env and .env.* files.',
-  match: (filename) => /(?:^|[\\/])\.env(?:\..+)?$/i.test(filename),
+  match: (filename) => !/\.tfvars(?:\.json)?$/i.test(filename) && /(?:^|[\\/])\.env(?:\..+)?$/i.test(filename),
   extract(content) {
     const out = new Map<string, string>();
     for (const raw of content.replace(/\r\n/g, '\n').split('\n')) {
