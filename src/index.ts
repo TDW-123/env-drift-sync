@@ -27,6 +27,7 @@ export function fingerprintValue(value: string): string {
 export function compareSources(
   inputs: readonly { readonly name: string; readonly content: string }[],
   sources: readonly EnvSource[] = createDefaultSources(),
+  options: { readonly keysOnly?: boolean } = {},
 ): DriftReport {
   if (inputs.length < 2) throw new Error('Provide at least two configuration sources to compare.');
   const maps = inputs.map((inp) => {
@@ -55,6 +56,8 @@ export function compareSources(
       if (!m.map.has(key)) {
         hashes[m.name] = null;
         missingAny = true;
+      } else if (options.keysOnly) {
+        hashes[m.name] = 'present';
       } else {
         const val = m.map.get(key) ?? '';
         if (val === '' || REFERENCE_RE.test(val)) {
